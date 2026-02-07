@@ -4,7 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          50: '#fff9ed',
+          100: '#fff2d6',
+          200: '#ffe4ad',
+          300: '#ffd17a',
+          400: '#ffb547',
+          500: '#eebc65', // Main primary
+          600: '#d9a14c',
+          700: '#b07f3a',
+          800: '#8c6431',
+          900: '#73512a',
+        },
+        'brand-dark': '#21120b',
         red: {
+
           50: '#fef2f2',
           100: '#fee2e2',
           200: '#fecaca',
@@ -30,7 +44,8 @@ export default {
         }
       },
       fontFamily: {
-        'inter': ['Inter', 'sans-serif'],
+        'humanist': ['Outfit', 'sans-serif'],
+        'cabin': ['Cabin', 'sans-serif'],
         'noto': ['Noto Serif', 'serif']
       },
       animation: {

@@ -17,19 +17,19 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
       case 'pending':
-        return 'bg-yellow-100 text-yellow-800 border-yellow-300';
+        return 'bg-brand-500/10 text-brand-dark border-brand-500/30';
       case 'confirmed':
-        return 'bg-blue-100 text-blue-800 border-blue-300';
+        return 'bg-blue-50 text-blue-700 border-blue-200';
       case 'preparing':
-        return 'bg-purple-100 text-purple-800 border-purple-300';
+        return 'bg-purple-50 text-purple-700 border-purple-200';
       case 'ready':
-        return 'bg-green-100 text-green-800 border-green-300';
+        return 'bg-brand-500 text-brand-dark border-brand-600';
       case 'completed':
-        return 'bg-gray-100 text-gray-800 border-gray-300';
+        return 'bg-gray-50 text-gray-700 border-gray-200';
       case 'cancelled':
-        return 'bg-red-100 text-red-800 border-red-300';
+        return 'bg-brand-dark text-brand-500 border-brand-dark';
       default:
-        return 'bg-gray-100 text-gray-800 border-gray-300';
+        return 'bg-gray-50 text-gray-700 border-gray-200';
     }
   };
 
@@ -88,7 +88,7 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!searchValue.trim()) {
       setError('Please enter a search value');
       return;
@@ -117,13 +117,13 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
             .limit(100);
 
           if (fetchError) throw fetchError;
-          
+
           const searchValueUpper = searchValue.trim().toUpperCase();
-          const matchingOrder = data?.find(order => 
+          const matchingOrder = data?.find(order =>
             order.id.slice(-8).toUpperCase().includes(searchValueUpper) ||
             order.id.toUpperCase().includes(searchValueUpper)
           );
-          
+
           if (matchingOrder) {
             setOrder(matchingOrder as OrderWithItems);
           } else {
@@ -158,7 +158,7 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
           .limit(1);
 
         if (fetchError) throw fetchError;
-        
+
         if (data && data.length > 0) {
           setOrder(data[0] as OrderWithItems);
         } else {
@@ -180,20 +180,20 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="min-h-screen bg-cream-50">
+    <div className="min-h-screen bg-brand-50">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-red-200">
+      <div className="bg-brand-500 shadow-md border-b border-brand-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-20">
             <div className="flex items-center space-x-4">
               <button
                 onClick={onBack}
-                className="flex items-center space-x-2 text-gray-600 hover:text-black transition-colors duration-200"
+                className="flex items-center space-x-2 text-brand-dark hover:bg-brand-dark/10 p-2 rounded-xl transition-all duration-200 font-bold"
               >
                 <ArrowLeft className="h-5 w-5" />
-                <span>Back to Menu</span>
+                <span>Back</span>
               </button>
-              <h1 className="text-2xl font-noto font-semibold text-black">Track Your Order</h1>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight">Track Sizzle</h1>
             </div>
           </div>
         </div>
@@ -201,55 +201,55 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
 
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Search Section */}
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-6 border border-gray-200">
-          <div className="flex items-center gap-2 mb-4">
-            <Search className="h-5 w-5 text-red-600" />
-            <h2 className="text-lg font-semibold text-gray-900">Search Order</h2>
+        <div className="bg-white rounded-3xl shadow-sm p-8 mb-8 border border-brand-100">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-3 bg-brand-500/20 rounded-2xl">
+              <Search className="h-6 w-6 text-brand-dark" />
+            </div>
+            <h2 className="text-2xl font-black text-brand-dark italic tracking-tight">Search Order</h2>
           </div>
 
           <form onSubmit={handleSearch} className="space-y-4">
             {/* Search Type Toggle */}
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <button
                 type="button"
                 onClick={() => setSearchType('orderId')}
-                className={`flex-1 px-4 py-2 rounded-lg border-2 transition-all ${
-                  searchType === 'orderId'
-                    ? 'border-red-600 bg-red-50 text-red-700 font-medium'
-                    : 'border-gray-300 text-gray-700 hover:border-gray-400'
-                }`}
+                className={`flex-1 px-4 py-3 rounded-2xl border-2 transition-all duration-300 font-black uppercase text-xs tracking-widest ${searchType === 'orderId'
+                    ? 'border-brand-dark bg-brand-dark text-brand-500 shadow-lg'
+                    : 'border-brand-100 bg-brand-50 text-brand-dark/40 hover:border-brand-500'
+                  }`}
               >
                 Order ID
               </button>
               <button
                 type="button"
                 onClick={() => setSearchType('phone')}
-                className={`flex-1 px-4 py-2 rounded-lg border-2 transition-all ${
-                  searchType === 'phone'
-                    ? 'border-red-600 bg-red-50 text-red-700 font-medium'
-                    : 'border-gray-300 text-gray-700 hover:border-gray-400'
-                }`}
+                className={`flex-1 px-4 py-3 rounded-2xl border-2 transition-all duration-300 font-black uppercase text-xs tracking-widest ${searchType === 'phone'
+                    ? 'border-brand-dark bg-brand-dark text-brand-500 shadow-lg'
+                    : 'border-brand-100 bg-brand-50 text-brand-dark/40 hover:border-brand-500'
+                  }`}
               >
-                Phone Number
+                Phone
               </button>
             </div>
 
             {/* Search Input */}
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-4">
               <input
                 type={searchType === 'phone' ? 'tel' : 'text'}
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
-                placeholder={searchType === 'orderId' ? 'Enter Order ID (e.g., ABC12345)' : 'Enter phone number'}
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                placeholder={searchType === 'orderId' ? 'ABC12345...' : '09XXXXXXXXX'}
+                className="flex-1 px-5 py-4 bg-brand-50 border-2 border-brand-100 rounded-2xl focus:ring-4 focus:ring-brand-500/20 focus:border-brand-500 transition-all font-bold text-lg"
                 disabled={loading}
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="px-8 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed font-medium whitespace-nowrap"
+                className="px-10 py-4 bg-brand-dark text-brand-500 rounded-2xl hover:bg-brand-900 transition-all disabled:bg-brand-100 disabled:text-brand-dark/20 font-black text-lg shadow-xl active:scale-95"
               >
-                {loading ? 'Searching...' : 'Search'}
+                {loading ? '...' : 'FIND ORDER'}
               </button>
             </div>
           </form>
@@ -279,69 +279,46 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
             </div>
 
             {/* Order Information */}
-            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <FileText className="h-5 w-5 text-red-600" />
-                Order Information
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-red-50 rounded-lg">
-                    <Package className="h-5 w-5 text-red-600" />
+            <div className="bg-white rounded-3xl shadow-sm border border-brand-100 p-8">
+              <h3 className="text-2xl font-black text-brand-dark mb-8 border-b-4 border-brand-500 pb-2 inline-block italic">Summary</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-brand-500/20 rounded-2xl">
+                    <Package className="h-6 w-6 text-brand-dark" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Order ID</p>
-                    <p className="font-semibold text-gray-900">#{order.id.slice(-8).toUpperCase()}</p>
+                    <p className="text-[10px] font-black text-brand-dark/40 uppercase tracking-widest">Order ID</p>
+                    <p className="font-black text-brand-dark text-lg">#{order.id.slice(-8).toUpperCase()}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-red-50 rounded-lg">
-                    <Calendar className="h-5 w-5 text-red-600" />
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-brand-500/20 rounded-2xl">
+                    <Calendar className="h-6 w-6 text-brand-dark" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Order Date</p>
-                    <p className="font-semibold text-gray-900">{formatDateTime(order.created_at)}</p>
+                    <p className="text-[10px] font-black text-brand-dark/40 uppercase tracking-widest">Placed On</p>
+                    <p className="font-bold text-brand-dark">{formatDateTime(order.created_at)}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-red-50 rounded-lg">
-                    <User className="h-5 w-5 text-red-600" />
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-brand-500/20 rounded-2xl">
+                    <User className="h-6 w-6 text-brand-dark" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Customer Name</p>
-                    <p className="font-semibold text-gray-900">{order.customer_name}</p>
+                    <p className="text-[10px] font-black text-brand-dark/40 uppercase tracking-widest">Customer</p>
+                    <p className="font-bold text-brand-dark">{order.customer_name}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-red-50 rounded-lg">
-                    <Phone className="h-5 w-5 text-red-600" />
+                <div className="flex items-start gap-4">
+                  <div className="p-3 bg-brand-500/20 rounded-2xl">
+                    <DollarSign className="h-6 w-6 text-brand-dark" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Contact Number</p>
-                    <p className="font-semibold text-gray-900">{order.contact_number}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-red-50 rounded-lg">
-                    <MapPin className="h-5 w-5 text-red-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Service Type</p>
-                    <p className="font-semibold text-gray-900">{formatServiceType(order.service_type)}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-red-50 rounded-lg">
-                    <DollarSign className="h-5 w-5 text-red-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500">Total Amount</p>
-                    <p className="font-semibold text-gray-900 text-xl">₱{order.total.toFixed(2)}</p>
+                    <p className="text-[10px] font-black text-brand-dark/40 uppercase tracking-widest">Total Sizzle</p>
+                    <p className="font-black text-brand-dark text-2xl">₱{order.total.toFixed(2)}</p>
                   </div>
                 </div>
               </div>
@@ -362,30 +339,20 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
             </div>
 
             {/* Order Items */}
-            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                <Package className="h-5 w-5 text-red-600" />
-                Order Items
-              </h3>
-              <div className="space-y-3">
+            <div className="bg-white rounded-3xl shadow-sm border border-brand-100 p-8">
+              <h3 className="text-2xl font-black text-brand-dark mb-8 border-b-4 border-brand-500 pb-2 inline-block italic">Items</h3>
+              <div className="space-y-4">
                 {order.order_items.map((item) => (
-                  <div key={item.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                  <div key={item.id} className="flex items-center justify-between p-5 bg-brand-50 rounded-2xl border border-brand-100/50">
                     <div className="flex-1">
-                      <p className="font-medium text-gray-900">{item.name}</p>
+                      <p className="text-lg font-black text-brand-dark">{item.name}</p>
                       {item.variation && (
-                        <p className="text-sm text-gray-600">Size: {item.variation.name}</p>
-                      )}
-                      {item.add_ons && item.add_ons.length > 0 && (
-                        <p className="text-sm text-gray-600">
-                          Add-ons: {item.add_ons.map((addon: any) => 
-                            addon.quantity > 1 ? `${addon.name} x${addon.quantity}` : addon.name
-                          ).join(', ')}
-                        </p>
+                        <p className="text-xs font-bold text-brand-dark/50">SIZE: {item.variation.name}</p>
                       )}
                     </div>
                     <div className="text-right">
-                      <p className="text-gray-900">₱{item.unit_price.toFixed(2)} x {item.quantity}</p>
-                      <p className="font-semibold text-red-600">₱{item.subtotal.toFixed(2)}</p>
+                      <p className="text-sm font-bold text-brand-dark/40">₱{item.unit_price.toFixed(2)} x {item.quantity}</p>
+                      <p className="text-xl font-black text-brand-700">₱{item.subtotal.toFixed(2)}</p>
                     </div>
                   </div>
                 ))}
@@ -393,12 +360,12 @@ const OrderTracking: React.FC<OrderTrackingProps> = ({ onBack }) => {
             </div>
 
             {/* Search Again Button */}
-            <div className="text-center">
+            <div className="text-center pt-8">
               <button
                 onClick={handleClearSearch}
-                className="px-6 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium"
+                className="px-10 py-4 bg-brand-dark text-brand-500 rounded-2xl hover:bg-brand-900 transition-all font-black text-lg shadow-xl active:scale-95"
               >
-                Search Another Order
+                TRACK ANOTHER ORDER
               </button>
             </div>
           </div>

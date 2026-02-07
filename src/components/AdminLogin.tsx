@@ -18,7 +18,7 @@ const AdminLogin: React.FC = () => {
     setLoginError('');
 
     const { error } = await signIn(email, password);
-    
+
     if (error) {
       setLoginError(error.message);
       setIsLoading(false);
@@ -28,38 +28,38 @@ const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <div className="bg-white rounded-xl shadow-lg p-8 w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-4">
-            <Lock className="h-8 w-8 text-white" />
+    <div className="min-h-screen bg-brand-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl shadow-2xl p-10 w-full max-w-md border border-brand-100">
+        <div className="text-center mb-10">
+          <div className="mx-auto w-20 h-20 bg-brand-500 rounded-3xl flex items-center justify-center mb-6 shadow-lg -rotate-3 hover:rotate-0 transition-transform duration-300">
+            <Lock className="h-10 w-10 text-brand-dark" />
           </div>
-          <h1 className="text-2xl font-playfair font-semibold text-black">Admin Access</h1>
-          <p className="text-gray-600 mt-2">Sign in to access the admin dashboard</p>
+          <h1 className="text-3xl font-extrabold text-brand-dark tracking-tight">Admin Portal</h1>
+          <p className="text-brand-900/40 mt-2 font-bold uppercase text-xs tracking-widest">Authorized Access Only</p>
         </div>
-        
+
         <form onSubmit={handleLogin}>
           <div className="mb-6">
-            <label className="block text-sm font-medium text-black mb-2">Email</label>
+            <label className="block text-xs font-black text-brand-dark/50 uppercase tracking-widest mb-2">Internal ID</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent"
-              placeholder="Enter your email"
+              className="w-full px-5 py-4 bg-brand-50 border-2 border-brand-100 rounded-2xl focus:ring-4 focus:ring-brand-500/20 focus:border-brand-500 transition-all duration-300 font-bold"
+              placeholder="id@r-haws.internal"
               required
             />
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-black mb-2">Password</label>
+            <label className="block text-xs font-black text-brand-dark/50 uppercase tracking-widest mb-2">Security Key</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-transparent pr-12"
-                placeholder="Enter your password"
+                className="w-full px-5 py-4 bg-brand-50 border-2 border-brand-100 rounded-2xl focus:ring-4 focus:ring-brand-500/20 focus:border-brand-500 transition-all duration-300 font-bold pr-14"
+                placeholder="········"
                 required
               />
               <button
@@ -77,13 +77,13 @@ const AdminLogin: React.FC = () => {
               <p className="text-red-600 text-sm">{loginError}</p>
             </div>
           )}
-          
+
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-brand-dark text-brand-500 py-5 rounded-2xl hover:bg-brand-900 transition-all duration-300 font-black text-xl shadow-xl active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isLoading ? 'Signing in...' : 'Sign In'}
+            {isLoading ? 'INITIATING...' : 'ACCESS DASHBOARD'}
           </button>
         </form>
 

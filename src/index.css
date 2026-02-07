@@ -2,9 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ClickEats Custom Styles */
-.bg-cream-50 {
-  background-color: #fefce8;
+@layer base {
+  body {
+    @apply font-humanist text-brand-dark bg-[#fffdfa];
+  }
+}
+
+/* R-Haws Sizzling Custom Styles */
+.bg-brand-gold {
+  background-color: #eebc65;
+}
+
+.bg-brand-dark {
+  background-color: #21120b;
 }
 
 .bg-cream-100 {

@@ -12,11 +12,11 @@ const FloatingCartButton: React.FC<FloatingCartButtonProps> = ({ itemCount, onCa
   return (
     <button
       onClick={onCartClick}
-      className="fixed bottom-6 right-6 bg-red-600 text-white p-4 rounded-full shadow-lg hover:bg-red-700 transition-all duration-200 transform hover:scale-110 z-40 md:hidden"
+      className="fixed bottom-6 right-6 bg-brand-dark text-brand-500 p-5 rounded-full shadow-2xl hover:bg-brand-900 transition-all duration-300 transform hover:scale-110 z-40 md:hidden active:scale-95 border-2 border-brand-500/20"
     >
       <div className="relative">
-        <ShoppingCart className="h-6 w-6" />
-        <span className="absolute -top-2 -right-2 bg-yellow-400 text-black text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
+        <ShoppingCart className="h-7 w-7" />
+        <span className="absolute -top-3 -right-3 bg-brand-500 text-brand-dark text-xs rounded-full h-6 w-6 flex items-center justify-center font-black shadow-md">
           {itemCount}
         </span>
       </div>

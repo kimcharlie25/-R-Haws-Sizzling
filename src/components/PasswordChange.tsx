@@ -71,7 +71,7 @@ const PasswordChange: React.FC = () => {
       // when the user is already authenticated. This is a security consideration.
       // For maximum security, you might want to implement a custom backend endpoint
       // that verifies the current password before allowing the change.
-      
+
       const { error } = await changePassword(newPassword);
 
       if (error) {
@@ -177,18 +177,17 @@ const PasswordChange: React.FC = () => {
               {showNewPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
             </button>
           </div>
-          
+
           {/* Password Strength Indicator */}
           {newPassword && (
             <div className="mt-2">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-xs text-gray-600">Password strength:</span>
-                <span className={`text-xs font-medium ${
-                  passwordStrength.label === 'Weak' ? 'text-red-600' :
-                  passwordStrength.label === 'Fair' ? 'text-yellow-600' :
-                  passwordStrength.label === 'Good' ? 'text-blue-600' :
-                  'text-green-600'
-                }`}>
+                <span className={`text-xs font-medium ${passwordStrength.label === 'Weak' ? 'text-red-600' :
+                    passwordStrength.label === 'Fair' ? 'text-yellow-600' :
+                      passwordStrength.label === 'Good' ? 'text-blue-600' :
+                        'text-green-600'
+                  }`}>
                   {passwordStrength.label}
                 </span>
               </div>
@@ -246,7 +245,7 @@ const PasswordChange: React.FC = () => {
               {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
             </button>
           </div>
-          
+
           {/* Password Match Indicator */}
           {confirmPassword && (
             <div className="mt-1 flex items-center space-x-1">
